@@ -365,16 +365,17 @@ bool isCurrentDirWritable()
 bool runAsAdmin(int argc, char* argv[])
 {
 #ifdef _WIN32
-    std::stringstream arguments;
+    std::stringstream argumentsStream;
     for(int i = 1; i < argc; ++i)
-        arguments << argv[i];
+        argumentsStream << argv[i] << ' ';
 
     // Launch itself as administrator.
     SHELLEXECUTEINFOA sei{};
     sei.lpVerb = "runas";
     sei.lpFile = argv[0];
     sei.hwnd = GetConsoleWindow();
-    sei.lpParameters = arguments.str().c_str();
+    const auto arguments = argumentsStream.str();
+    sei.lpParameters = arguments.c_str();
     sei.nShow = SW_NORMAL;
     sei.fMask = SEE_MASK_NOASYNC;
 
